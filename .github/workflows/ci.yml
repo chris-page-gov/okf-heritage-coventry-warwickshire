@@ -32,6 +32,8 @@ jobs:
           uv sync --locked --project site/toolchain --python 3.12.11
       - name: Validate exact candidate closure
         run: uv run --locked --project site/toolchain python site/scripts/check_publication_unit_manifest.py site
+      - name: Check synthetic source hash projection
+        run: uv run --locked --project site/toolchain python tests/check_synthetic_source_hash.py --root site
       - name: Reject promotion evidence inside the candidate
         run: |
           test ! -e site/release-assurance/heritage-publication-envelope.json

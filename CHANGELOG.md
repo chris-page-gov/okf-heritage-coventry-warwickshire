@@ -26,6 +26,10 @@
   the public manifest accessible without changing the Python pin.
 - Pass CPython 3.12.11 explicitly to every workflow synchronisation step, so
   moving the public version record cannot change environment selection.
+- Correct the synthetic walkthrough's source hash projection from the frozen
+  fixture and add a deterministic regression check. Records and graph
+  assertions are unchanged; this candidate remains subject to fresh public
+  and protected-source acceptance before any release.
 
 The candidate remains separate from public and release acceptance. Protected
 Historic England pages must pass the declared genuine-browser identity check;
